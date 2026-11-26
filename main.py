@@ -1,41 +1,47 @@
-from datetime import datetime
+from core import AICore
+from council import AICouncil
 
-APP_NAME = "AI-CONSOLE"
-VERSION = "0.1.0"
 
-def show_header():
+def main():
+    core = AICore()
+    council = AICouncil()
+
     print("\n" + "=" * 40)
-    print(f"  {APP_NAME} v{VERSION}")
-    print("  Personal AI Assistant")
+    print("       AI-CONSOLE")
+    print("    MULTI-AGENT SYSTEM")
     print("=" * 40)
 
-def assistant():
-    show_header()
-    print("System initialized successfully!")
-
     while True:
-        print("\n[1] About")
-        print("[2] Current Date & Time")
-        print("[3] Help")
+        print("\n[1] System Status")
+        print("[2] Ask AI Council")
         print("[0] Exit")
 
-        choice = input("\nSelect an option: ").strip()
+        choice = input("\nSelect: ").strip()
 
         if choice == "1":
-            print("AI-CONSOLE is a multi-agent assistant project.")
+            print("\n", core.status())
 
         elif choice == "2":
-            print(datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+            question = input("\nYour question: ").strip()
 
-        elif choice == "3":
-            print("More AI agents and tools will be added soon.")
+            if not question:
+                print("Please enter a question.")
+                continue
+
+            results = council.discuss(question)
+
+            print("\n===== COUNCIL RESULTS =====")
+
+            for i, result in enumerate(results, 1):
+                print(f"\nAgent {i}: {result}")
 
         elif choice == "0":
-            print("Shutting down AI-CONSOLE...")
+            print("Goodbye!")
             break
 
         else:
-            print("Invalid option. Try again.")
+            print("Invalid option.")
+
 
 if __name__ == "__main__":
-    assistant()
+    main()
