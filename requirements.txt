@@ -1,0 +1,2 @@
+# AI-CONSOLE dependencies
+# External packages will be added as needed.
